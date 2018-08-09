@@ -1,4 +1,3 @@
-# Dissectors Porting Guide
 This guide outlines the main criteria for porting an OpenDPI/nDPI dissector to Peafowl.
 
 ## nDPI Dissectors:
