@@ -4,7 +4,7 @@ This guide outlines the main criteria for porting an OpenDPI/nDPI dissector to P
 
 In nDPI protocol dissectors are located in ​ `src/lib/protocols/`
 
-### Main Function
+#### Main Function
 The Main function initializes a dissector and is called ​ `init_{proto-name}_dissector` ​with three args:
 
 * `struct ndpi_detection_module_struct ​ * ​ ndpi_struct`
@@ -14,7 +14,7 @@ The Main function initializes a dissector and is called ​ `init_{proto-name}_d
 *  `NDPI_PROTOCOL_BITMASK ​*​ detection_bitmask`
    * Pointer to bitmask (internal stuff for nDPI)
 
-### Dissector Function
+#### Dissector Function
 The Dissector function is in charge of the actual protocol dissection and is called ​`ndpi_search_{proto-name}` ​with two args:
 
 * `struct ndpi_detection_module_struct * ​ndpi_struct`
