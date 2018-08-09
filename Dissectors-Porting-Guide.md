@@ -71,14 +71,11 @@ static const char * protocols_strings[]​ = {
 
 To create a new Peafowl dissector, implement a `C` function with the following signature and semantic:
 ```c
-u_int8_t
-
-## check_newproto ​(dpi_library_state_t* state, // The state of the library
-
-dpi_pkt_infos_t* pkt, // The parsed info about the current packet
-const unsigned char* app_data, // Pointer to the beginning of the L7 data
-u_int32_t data_length, // The length of the L7 data
-dpi_tracking_informations_t* t // State of the connection (see later)
+u_int8_t check_newproto ​(dpi_library_state_t* state,    // The state of the library
+                         dpi_pkt_infos_t* pkt,          // The parsed info about the current packet
+                         const unsigned char* app_data, // Pointer to the beginning of the L7 data
+                         u_int32_t data_length,         // The length of the L7 data
+                         dpi_tracking_informations_t* t // State of the connection (see later)
 );
 ```
 
@@ -94,17 +91,14 @@ TARGET = dns.o dhcp.o ... new_protocol.o
 ```
 
 ### 6. Dissector Flow
-If the inspector needs to store information about the application flow, add an appropriate structure in the flow data description (in ​ `src/api.h` ​find `struct dpi_tracking_informations`).
+If the inspector needs to store information about the application flow, add an appropriate structure in the flow data description (in ​`src/api.h` ​find `struct dpi_tracking_informations`).
 
 ```c
-typedef struct dpi_tracking_informations ​ {
+typedef struct dpi_tracking_informations {
 [...]
-
 /* Protocol dissector support data */
 [...]
-
 /** ​ New protocol ​Tracking informations. **/
-
 void* newproto_state;
 } ​ _dpi_tracking_informations_t;_
 ```
@@ -114,14 +108,12 @@ void* newproto_state;
 This can be done by inserting a pointer to the corresponding function into an appropriate array (​ `src/api.c`​):
 
 ```c
-static const ​ dpi_inspector_callback ​const ​ inspectors ​[DPI_NUM_PROTOCOLS] =
-
+static const ​dpi_inspector_callback ​const inspectors ​[DPI_NUM_PROTOCOLS] =
 {
-
-[DPI_PROTOCOL_DHCP] = check_dhcp,
-[DPI_PROTOCOL_DNS] = check_dns,
-...,
-[DPI_PROTOCOL_NEW] = check_newproto
+  [DPI_PROTOCOL_DHCP] = check_dhcp,
+  [DPI_PROTOCOL_DNS] = check_dns,
+  ...,
+  [DPI_PROTOCOL_NEW] = check_newproto
 }
 ```
 
@@ -129,24 +121,23 @@ static const ​ dpi_inspector_callback ​const ​ inspectors ​[DPI_NUM_PROT
 If the protocol usually run on one or more predefined ports, specify the association between the ​ ports ​and the ​ protocol identifier ​(​ `src/api.c` ​):
 
 ```c
-static const ​ dpi_l7_prot_id ​ const
+static const​ dpi_l7_prot_id ​const
 dpi_well_known_ports_association_tcp ​[DPI_MAX_UINT_16+1] =
 {
-
-[0 ... DPI_MAX_UINT_16] = DPI_PROTOCOL_UNKNOWN,
-[port_dns] = DPI_PROTOCOL_DNS,
-[port_http] = DPI_PROTOCOL_HTTP,
-...,
-**_[port_newproto] = DPI_PROTOCOL_NEW_**
+  [0 ... DPI_MAX_UINT_16] = DPI_PROTOCOL_UNKNOWN,
+  [port_dns] = DPI_PROTOCOL_DNS,
+  [port_http] = DPI_PROTOCOL_HTTP,
+  ...,
+  [port_newproto] = DPI_PROTOCOL_NEW
+}
 ```
-
-The same thing must be done for protocol run over UDP (​ `dpi_well_known_ports_association_udp`)
+_NOTE: The same thing must be done for protocol run over UDP (​ `dpi_well_known_ports_association_udp`)_
 
 -----------
 
 ## TEST for New Dissectors
 
-1. Place a ​.pcap​ file containing some packets for the protocol in the ​`./test/pcaps` directory.
+1. Place a ​`.pcap`​ file containing some packets for the protocol in the ​`./test/pcaps` directory.
 
 *NOTE: If the protocol is a TCP-based protocol, check that the .pcap contains the SYN packets
 which open the TCP connection*
@@ -160,7 +151,6 @@ std::vector<uint> protocols;
 getProtocols("./pcaps/new_proto.pcap", protocols);
 
 EXPECT_EQ(protocols[DPI_PROTOCOL_NEW], (uint) ​ N ​); // N is the num ID for proto
-
  }
-`` 
+``` 
 
