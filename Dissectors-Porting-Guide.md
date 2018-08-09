@@ -59,7 +59,7 @@ In file ​`src/api.c` ​add a string representation for the protocol, by addin
 
 #### Example:
 ```c
-static const char * ​ **protocols_strings[]** ​ = {
+static const char * ​ protocols_strings[]​ = {
 "DNS",
 "DHCP",
 ...,
