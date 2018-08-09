@@ -63,7 +63,7 @@ static const char * protocols_strings[]​ = {
 "DNS",
 "DHCP",
 ...,
-**_“NEW_NAME”_**
+**"NEW_NAME"**
 }
 ```
 
