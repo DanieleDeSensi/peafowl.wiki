@@ -1,6 +1,6 @@
 This guide outlines the main criteria for porting an OpenDPI/nDPI dissector to Peafowl.
 
-## nDPI Dissectors:
+## nDPI Dissectors
 
 In nDPI protocol dissectors are located in ​ `src/lib/protocols/` and primarily composed of two functions:
 
@@ -32,7 +32,7 @@ When dissection is done, nDPI calls the function ​`ndpi_set_detected_protocol`
 
 -----
 
-# Peafowl Dissectors:
+# Peafowl Dissectors
 
 Once we understand how a protocol dissector is formed in nDPI, we can recreate it in Peafowl by simply respecting the different structs holding protocol informations.
 
