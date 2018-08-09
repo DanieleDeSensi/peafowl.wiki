@@ -55,7 +55,7 @@ DPI_PROTOCOL_NEW
 
 ### 2. Define Dissector String Representation (name)
 
-In file ​`src/api.c` ​add a string representation for the protocol, by adding the string with ​new protocol name to the ​ protocols_strings array. The position of the string in the array must be equal to the corresponding enum value. 
+In file ​`src/api.c` ​add a string representation for the protocol, by adding the string with ​new protocol name to the _protocols_strings_ array. The position of the string in the array must be equal to the corresponding enum value. 
 
 #### Example:
 ```c
