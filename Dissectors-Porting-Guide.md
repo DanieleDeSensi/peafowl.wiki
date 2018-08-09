@@ -2,7 +2,9 @@ This guide outlines the main criteria for porting an OpenDPI/nDPI dissector to P
 
 ## nDPI Dissectors
 
-In nDPI protocol dissectors are located in ​ `src/lib/protocols/` and primarily composed of two functions:
+In nDPI protocol dissectors are located in ​ `src/lib/protocols/` 
+
+A standard nDPI dissector is primarily composed of two functions:
 
 #### Main Function
 `init_{proto-name}_dissector`
