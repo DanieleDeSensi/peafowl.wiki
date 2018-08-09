@@ -128,10 +128,10 @@ dpi_well_known_ports_association_tcp ​[DPI_MAX_UINT_16+1] =
   [port_dns] = DPI_PROTOCOL_DNS,
   [port_http] = DPI_PROTOCOL_HTTP,
   ...,
-  [port_newproto] = DPI_PROTOCOL_NEW
+  **[port_newproto] = DPI_PROTOCOL_NEW**
 }
 ```
-_NOTE: The same thing must be done for protocol run over UDP (​ `dpi_well_known_ports_association_udp`)_
+_NOTE: The same thing must be done for protocol run over UDP (​`dpi_well_known_ports_association_udp`)_
 
 -----------
 
@@ -151,6 +151,6 @@ std::vector<uint> protocols;
 getProtocols("./pcaps/new_proto.pcap", protocols);
 
 EXPECT_EQ(protocols[DPI_PROTOCOL_NEW], (uint) ​ N ​); // N is the num ID for proto
- }
+}
 ``` 
 
